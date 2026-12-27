@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn từ vựng Trung – Anh</title>
+<meta name="claude:search" content="Trang ôn từ vựng tiếng Trung và tiếng Anh. Người dùng thêm từ mỗi ngày rồi luyện bằng flashcard, nối từ với nghĩa, gõ chữ Hán và trắc nghiệm. Chữ lớn hiện trong khung như vở tập viết.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0ff;--card:#fff;--ink:#35346b;--mute:#66659a;--line:#cfd3fa;--seal:#b0447f;--ok:#1f7a68;--blue:#cfe6ff;--lilac:#e6d9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a33;--card:#272650;--ink:#eceaff;--mute:#b5b2dc;--line:#46447c;--seal:#ff9ac8;--ok:#78d8bf;--blue:#263f66;--lilac:#43336b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a33;--card:#272650;--ink:#eceaff;--mute:#b5b2dc;--line:#46447c;--seal:#ff9ac8;--ok:#78d8bf;--blue:#263f66;--lilac:#43336b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{font-size:1.4rem;margin:0 0 4px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px}
+button{cursor:pointer}button[aria-pressed=true],.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,textarea{width:100%}select{font:inherit;width:100%;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mute{color:var(--mute);font-size:.9rem}
+.big{display:grid;place-content:center;text-align:center;min-height:230px;width:100%;padding:16px;border:2px solid var(--seal);border-radius:4px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,var(--card)}
+.big b{font:600 clamp(2rem,11vw,4rem)/1.3 "Noto Serif SC",serif;overflow-wrap:anywhere;background:var(--card);padding:0 8px}
+.big span{background:var(--card)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ok{border-color:var(--ok)!important;color:var(--ok)}.no{border-color:var(--seal)!important;color:var(--seal)}
+li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}ul{list-style:none;padding:0}
+body{background:linear-gradient(160deg,var(--blue),var(--bg) 45%,var(--lilac)) fixed,var(--bg)}
+h1{text-align:center}#status{text-align:center}button{border-radius:999px;border-width:2px}input,textarea{border-radius:16px;border-width:2px}
+#langs button{background:var(--blue)}#tabs button{background:var(--lilac)}#langs button[aria-pressed=true],#tabs button[aria-pressed=true],.main{background:var(--ink);color:var(--bg)}
+.big{position:relative;border:6px double var(--line);border-radius:28px}.big::before,.big::after{position:absolute;font-size:2rem}.big::before{content:"🌸";top:8px;left:12px}.big::after{content:"🐰";bottom:8px;right:12px}
+.grid button{border-radius:18px}
+#stats{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:10px 14px;margin:10px 0}
+progress{width:100%;height:12px;accent-color:#8f7ae5}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card)}th,td{border:1px solid var(--line);padding:6px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--lilac);font-size:.85rem}td b{display:block;font:600 1.3rem "Noto Serif SC",serif}td small{display:block;color:var(--mute)}
+</style></head><body><main>
+<h1>🐣 Ôn từ vựng mỗi ngày ✨</h1>
+<p style="text-align:center;margin:4px 0 8px;font-weight:600;color:var(--seal)">Xin chào th.qiuhe! Chăm chỉ lên, ZUEL đang chờ bạn 💜</p>
+<div class="mute" id="status">Đang tải từ của bạn…</div>
+<div class="row" id="langs"></div><div id="stats"></div><div class="row" id="tabs"></div>
+<section id="view"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),V=$('#view'),KEY='vocab-v1';
+let streak=0,best=0,note='',words=[],col=null,ready=false,lang='zh',tab='add',q=null,draft='';
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const SYN=`改善 gǎishàn cải thiện (điều kiện, đời sống);改进 gǎijìn cải tiến (phương pháp);改良 gǎiliáng cải tạo (giống, đất)
+保护 bǎohù bảo vệ;维护 wéihù giữ gìn (quyền lợi, trật tự);保卫 bǎowèi bảo vệ (tổ quốc)
+发展 fāzhǎn phát triển;发扬 fāyáng phát huy (truyền thống);发挥 fāhuī phát huy (tác dụng)
+严格 yángé nghiêm ngặt;严肃 yánsù nghiêm túc (vẻ mặt, không khí);严厉 yánlì nghiêm khắc (phê bình)
+经验 jīngyàn kinh nghiệm;经历 jīnglì trải qua, từng trải;阅历 yuèlì vốn sống
+适合 shìhé hợp với (động từ);合适 héshì thích hợp (tính từ);适宜 shìyí thích nghi, phù hợp (khí hậu)
+突然 tūrán đột nhiên, đột ngột;忽然 hūrán bỗng nhiên (phó từ);猛然 měngrán bất thình lình
+表示 biǎoshì bày tỏ;表达 biǎodá diễn đạt;表明 biǎomíng tỏ rõ
+坚持 jiānchí kiên trì;坚定 jiāndìng kiên định;顽强 wánqiáng ngoan cường
+鼓励 gǔlì khích lệ;激励 jīlì khích lệ mạnh, thúc đẩy;勉励 miǎnlì khuyên gắng sức
+重视 zhòngshì coi trọng;注重 zhùzhòng chú trọng;看重 kànzhòng xem trọng
+缺点 quēdiǎn khuyết điểm;缺陷 quēxiàn khiếm khuyết;弊端 bìduān tệ hại, mặt hại (chế độ)
+爱护 àihù giữ gìn, yêu quý;爱惜 àixī quý trọng, tiếc;珍惜 zhēnxī trân trọng
+固然 gùrán cố nhiên;虽然 suīrán tuy rằng;尽管 jǐnguǎn mặc dù, cứ việc
+逐渐 zhújiàn dần dần;逐步 zhúbù từng bước;日益 rìyì ngày càng
+影响 yǐngxiǎng ảnh hưởng;感染 gǎnrǎn lan truyền (cảm xúc);熏陶 xūntáo hun đúc
+继承 jìchéng kế thừa;传承 chuánchéng lưu truyền;延续 yánxù tiếp nối
+消除 xiāochú xóa bỏ;清除 qīngchú quét sạch;排除 páichú loại trừ
+充足 chōngzú đầy đủ;充分 chōngfèn đầy đủ (lý do, tận dụng);充实 chōngshí phong phú (cuộc sống)
+创造 chuàngzào sáng tạo ra;制造 zhìzào chế tạo;创立 chuànglì sáng lập`,PAIR=`增加 减少 t;扩大 缩小 t;提高 降低 t;进步 落后 t;成功 失败 t;节约 浪费 t;复杂 简单 t;积极 消极 t;乐观 悲观 t;主动 被动 t;团结 分裂 t;繁荣 衰落 t;赞成 反对 t;表扬 批评 t;开放 封闭 t;丰富 贫乏 t;promote hinder t;expand shrink t;ancient modern t;generous stingy t;permanent temporary t;optimistic pessimistic t;increase decline t;美丽 漂亮 d;立刻 马上 d;帮助 协助 d;著名 有名 d;特别 格外 d;常常 经常 d;忽视 忽略 d;愿望 心愿 d;优秀 出色 d;困难 艰难 d;普遍 广泛 d;诚实 老实 d;巨大 庞大 d;办法 措施 d;缺少 缺乏 d;了解 理解 d;遵守 遵循 d;significant considerable d;essential crucial d;preserve conserve d;obtain acquire d;assist support d;rapid swift d;diverse various d;tackle handle d;postpone delay d;abundant plentiful d`;
+const BASE=[...SYN.split('\n').flatMap(g=>g.split(';').map(x=>{const[term,py,...m]=x.split(' ');return{id:'b-s-'+term,base:1,lang:'syn',term,py,mean:m.join(' ')}})),...PAIR.split(';').map(x=>{const[term,mean,r]=x.split(' ');return{id:'b-p-'+term+mean,base:1,lang:'pair',term,mean,r,py:''}})];
+const HSK=`呵 ā ơ, ôi, ui, ui cha
+挨 āi bị, chịu đựng, gặp phải
+爱不释手 àibùshìshǒu quyến luyến không rời
+爱戴 àidài yêu quý, kính yêu
+暧昧 àimèi mập mờ, mờ ám
+哎哟 āiyō ôi, ôi chao
+癌症 áizhèng ung thư
+昂贵 ángguì đắt tiền
+案件 ànjiàn vụ án, trường hợp, án kiện
+安居乐业 ānjūlèyè an cư lạc nghiệp
+案例 ànlì án lệ
+按摩 ànmó xoa bóp
+安宁 ānníng yên ổn
+暗示 ànshì ám thị, ra hiệu
+安详 ānxiáng êm đềm
+安置 ānzhì bố trí ổn thỏa, ổn định
+熬 áo sắc, hầm
+奥秘 àomì huyền bí, bí ẩn
+凹凸 āotū lồi lõm, gồ ghề
+扒 bā đào, cào bới, moi, dỡ
+疤 bā vết sẹo
+巴不得 bābudé ước gì, chỉ mong
+霸道 bàdào bá đạo, độc tài, chuyên chế
+罢工 bàgōng đình công
+把关 bǎguān kiểm định, nắm chặt
+掰 bāi bẻ, tách, tẽ, cạy, vạch
+拜访 bàifǎng đến thăm
+百分点 bǎifēndiǎn điểm phần trăm
+败坏 bàihuài hư hỏng
+拜年 bàinián đi chúc Tết
+拜托 bàituō xin nhờ, kính nhờ
+摆脱 bǎituō thoát khỏi
+巴结 bājié nịnh bợ
+拔苗助长 bámiáozhùzhǎng dục tốc bất đạt
+版本 bǎnběn phiên bản
+颁布 bānbù ban hành
+颁发 bānfā ban phát
+磅 bàng bảng Anh
+绑架 bǎngjià bắt cóc
+榜样 bǎngyàng tấm gương
+伴侣 bànlǚ bạn đồng hành
+伴随 bànsuí đi đôi với, kèm theo
+半途而废 bàntú'érfèi bỏ cuộc giữa chừng
+斑纹 bānwén sọc
+扮演 bànyǎn đóng vai, sắm vai
+包庇 bāobì bao che, che đậy, lấp liếm
+报仇 bàochóu trả thù, báo thù
+报酬 bàochóu thù lao
+报答 bàodá báo đáp, đền đáp
+报到 bàodào báo cáo có mặt, trình diện
+爆发 bàofā bùng nổ, bộc phát
+报复 bàofù trả thù
+抱负 bàofù tham vọng, hoài bão
+包袱 bāofu gánh nặng
+保管 bǎoguǎn bảo quản
+饱和 bǎohé bão hòa, no, chán ngấy
+饱经沧桑 bǎojīngcāngsāng thế sự xoay vần, bãi bể nương dâu
+暴力 bàolì bạo lực
+暴露 bàolù lộ ra
+保密 bǎomì bảo mật
+保姆 bǎomǔ bảo mẫu, cô giúp việc
+报社 bàoshè tòa soạn, tòa báo
+保守 bǎoshǒu bảo thủ
+保卫 bǎowèi bảo vệ, ủng hộ
+包围 bāowéi bao vây
+报销 bàoxiāo thanh toán chi phí
+保养 bǎoyǎng bảo trì, bảo dưỡng
+抱怨 bàoyuàn oán hận, phàn nàn
+爆炸 bàozhà nổ, làm nổ tung
+保障 bǎozhàng đảm bảo, bảo hộ
+保重 bǎozhòng bảo trọng, cẩn thận
+包装 bāozhuāng gói, bọc
+把手 bǎshǒu tay nắm cửa, chuôi
+把戏 bǎxì xiếc, trò lừa bịp
+背诵 bèisòng đọc thuộc lòng
+悲哀 bēi'āi bi ai, đau buồn
+卑鄙 bēibǐ đáng khinh
+悲惨 bēicǎn bi thảm
+被动 bèidòng bị động
+备份 bèifèn sao lưu, dự phòng
+被告 bèigào bị cáo
+北极 běijí bắc cực
+贝壳 bèiké vỏ sò, vỏ ốc
+背叛 bèipàn phản bội
+备忘录 bèiwànglù bản ghi nhớ
+奔波 bēnbō bôn ba
+奔驰 bēnchí chạy nhanh, chạy băng băng
+甭 béng không cần
+蹦 bèng nhảy, bật, tung ra
+迸发 bèngfā bung ra, tóe ra
+崩溃 bēngkuì tan vỡ, sụp đổ
+本能 běnnéng bản năng
+本钱 běnqián vốn
+本人 běnrén bản thân, tôi
+本身 běnshēn tự bản thân
+本事 běnshì khả năng, bản lĩnh
+本着 běnzhe căn cứ, dựa vào
+笨拙 bènzhuō vụng về
+臂 bì cánh tay
+扁 biǎn dẹt, bẹt
+遍布 biànbù phân bố, rải rác
+鞭策 biāncè thúc giục
+贬低 biǎndī chê bai, hạ thấp
+变故 biàngù biến cố, tai nạn
+辩护 biànhù biện hộ, bảo vệ
+边疆 biānjiāng biên giới
+辩解 biànjiě biện giải
+边界 biānjiè ranh giới
+边境 biānjìng biên giới
+便利 biànlì tiện lợi
+变迁 biànqiān thay đổi
+辨认 biànrèn nhận rõ, phân biệt
+便条 biàntiáo giấy nhắn tin
+贬义 biǎnyì nghĩa xấu
+便于 biànyú tiện bề, tiện cho
+边缘 biānyuán giáp ranh, vùng ven biên giới
+辩证 biànzhèng biện chứng
+变质 biànzhì biến chất, hư hỏng
+编织 biānzhī bện, đan, tết
+辫子 biànzi bím tóc
+标本 biāoběn mẫu, tiêu bản
+标记 biāojì dấu
+表决 biǎojué biểu quyết, bầu
+飙升 biāoshēng bay lên, tăng vọt
+表态 biǎotài bày tỏ thái độ`.split('\n').map((r,i)=>{const[term,py,...m]=r.split(' ');return{id:'b-h-'+term,base:1,lang:'zh',bai:(i/25|0)+1,term,py,mean:m.join(' ')}});BASE.push(...HSK);
+let bai=0;
+const deck=k=>{const m=new Map(BASE.filter(w=>w.lang===k).map(w=>[w.id,w]));for(const w of words)if(w.lang===k)m.set(w.id,w);return[...m.values()]};
+const REL=w=>w.r==='t'?'Trái nghĩa':'Đồng nghĩa';
+const list=()=>{const a=deck(lang);return lang==='zh'&&bai?a.filter(w=>w.base&&w.bai===bai):a};
+// Từ sai nhiều hơn được hỏi trước
+const pick=n=>shuffle(list()).sort((a,b)=>(b.miss||0)-(a.miss||0)+(Math.random()-.5)*3).slice(0,n);
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(words))}catch(e){}};
+const fail=()=>$('#status').textContent='Chưa lưu được thay đổi vừa rồi. Hãy thử lại.';
+let chain=Promise.resolve(),pending=0;
+function queue(job){pending++;chain=chain.then(job).catch(()=>new Promise(r=>setTimeout(r,2000)).then(job)).then(()=>{if(!--pending)$('#status').textContent='Đã lưu vào tài khoản của bạn.';else $('#status').textContent='Đang lưu, còn '+pending+' thay đổi…'}).catch(()=>{pending--;fail()})}
+function save(w){const i=words.findIndex(x=>x.id===w.id);i<0?words.push(w):words[i]=w;col?queue(()=>col.doc(w.id).set(w)):local()}
+function remove(w){words=words.filter(x=>x.id!==w.id);col?queue(()=>col.doc(w.id).delete()):local();render()}
+function mark(w,ok){const c=list().find(x=>x.id===w.id);if(c){save({...c,ok:ok?(c.ok||0)+1:0,miss:Math.max(0,(c.miss||0)+(ok?-1:1))});stats()}}
+// Đã thuộc: đúng ít nhất 2 lần liên tiếp và không còn lỗi chưa gỡ
+function stats(){const a=list(),n=a.filter(w=>w.ok>=2&&!w.miss).length,pc=a.length?Math.round(n*100/a.length):0;
+$('#stats').replaceChildren(el('div',{textContent:`📚 Đã thuộc ${n}/${a.length} từ (${pc}%) · Cần làm lại: ${a.filter(w=>w.miss>0).length}`}),el('progress',{max:100,value:pc,ariaLabel:'Phần trăm từ đã thuộc'}))}
+try{best=+localStorage.getItem('vocab-best')||0}catch(e){}
+const SAMPLE={zh:['维护|wéihù|giữ gìn, bảo vệ','遗产|yíchǎn|di sản','弘扬|hóngyáng|phát huy','局势|júshì|cục diện','渊源|yuānyuán|nguồn gốc','陶冶|táoyě|hun đúc'],en:['heritage||di sản','preserve||bảo tồn','significant||đáng kể','achieve||đạt được','policy||chính sách','approach||cách tiếp cận']};
+// Nhận dấu |, tab (dán từ bảng) hoặc khoảng trắng (chữ Hán pinyin nghĩa)
+function parseLine(line){const s=line.trim();
+if(/^(Trang\s*\d|Hán tự|STT\b)/i.test(s))return null;
+let p;if(/[|｜\t]/.test(s))p=s.split(/[|｜\t]+/).map(x=>x.trim()).filter(Boolean);
+else{const m=s.match(/^(\p{Script=Han}+)\s+(\S+)\s+(.+)$/u);p=m?m.slice(1):[s]}
+if(p.length>2&&/^\d+$/.test(p[0]))p=p.slice(1);
+return p}
+// Ghép lại khi mỗi ô bị tách thành một dòng
+function joinCells(text){const a=text.split(/[\r\n\u2028]+/).map(x=>x.trim()).filter(x=>x&&!/^(\d+|Pinyin|Nghĩa tiếng Việt)$/i.test(x)&&parseLine(x)),out=[];
+for(let i=0;i<a.length;i++){if(/^\p{Script=Han}+$/u.test(a[i])&&i+2<a.length&&!/\p{Script=Han}/u.test(a[i+1]+a[i+2])){out.push(a.slice(i,i+3).join('\t'));i+=2}else out.push(a[i])}return out}
+function addPairs(text){let n=0,bad=[];for(const line of text.split('\n').filter(x=>x.trim())){const[term,mean,rel]=line.split(/[|｜\t]+/).map(x=>x.trim());const r=/^trái/i.test(rel||'')?'t':/^đồng/i.test(rel||'')?'d':'';if(!term||!mean||!r){bad.push(line);continue}if(list().some(w=>w.term===term&&w.mean===mean))continue;save({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lang,term,mean,r,py:'',miss:0});n++}return{n,bad}}
+function addLines(text){if(lang==='pair')return addPairs(text);let n=0,bad=[];for(const line of joinCells(text)){const p=parseLine(line);if(!p)continue;const term=p[0],mean=p.length>2?p.slice(2).join(', '):p[1],py=p.length>2?p[1]:'';if(!term||!mean){bad.push(line);continue}if(list().some(w=>w.term===term))continue;save({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lang,term,py,mean,miss:0,day:new Date().toLocaleDateString('vi-VN')});n++}return{n,bad}}
+const TRI=`美丽 měilì đẹp|漂亮 piàoliang xinh|丑陋 chǒulòu xấu xí
+高兴 gāoxìng vui|愉快 yúkuài vui vẻ|难过 nánguò buồn
+容易 róngyì dễ|简单 jiǎndān đơn giản|困难 kùnnan khó
+开始 kāishǐ bắt đầu|起初 qǐchū lúc đầu|结束 jiéshù kết thúc
+增加 zēngjiā tăng|增添 zēngtiān thêm vào|减少 jiǎnshǎo giảm
+提高 tígāo nâng cao|提升 tíshēng đề cao|降低 jiàngdī hạ thấp
+成功 chénggōng thành công|胜利 shènglì thắng lợi|失败 shībài thất bại
+赞成 zànchéng tán thành|同意 tóngyì đồng ý|反对 fǎnduì phản đối
+积极 jījí tích cực|主动 zhǔdòng chủ động|消极 xiāojí tiêu cực
+乐观 lèguān lạc quan|开朗 kāilǎng cởi mở|悲观 bēiguān bi quan
+勤奋 qínfèn cần cù|刻苦 kèkǔ chịu khó|懒惰 lǎnduò lười biếng
+勇敢 yǒnggǎn dũng cảm|英勇 yīngyǒng anh dũng|胆怯 dǎnqiè nhút nhát
+谦虚 qiānxū khiêm tốn|虚心 xūxīn cầu thị|骄傲 jiāo'ào kiêu ngạo
+诚实 chéngshí thật thà|老实 lǎoshi chất phác|虚伪 xūwěi giả dối
+慷慨 kāngkǎi hào phóng|大方 dàfang rộng rãi|吝啬 lìnsè keo kiệt
+热情 rèqíng nhiệt tình|热心 rèxīn sốt sắng|冷淡 lěngdàn lạnh nhạt
+仔细 zǐxì tỉ mỉ|细心 xìxīn chu đáo|马虎 mǎhu cẩu thả
+节约 jiéyuē tiết kiệm|节省 jiéshěng dè sẻn|浪费 làngfèi lãng phí
+繁荣 fánróng phồn vinh|昌盛 chāngshèng hưng thịnh|衰落 shuāiluò suy tàn
+稳定 wěndìng ổn định|安定 āndìng yên ổn|动荡 dòngdàng biến động
+普遍 pǔbiàn phổ biến|广泛 guǎngfàn rộng khắp|特殊 tèshū đặc thù
+重要 zhòngyào quan trọng|关键 guānjiàn then chốt|次要 cìyào thứ yếu
+丰富 fēngfù phong phú|丰盛 fēngshèng thịnh soạn|贫乏 pínfá nghèo nàn
+富裕 fùyù giàu có|富有 fùyǒu sung túc|贫穷 pínqióng nghèo khó
+先进 xiānjìn tiên tiến|进步 jìnbù tiến bộ|落后 luòhòu lạc hậu
+扩大 kuòdà mở rộng|扩展 kuòzhǎn phát triển rộng|缩小 suōxiǎo thu hẹp
+保护 bǎohù bảo vệ|保卫 bǎowèi phòng vệ|破坏 pòhuài phá hoại
+接受 jiēshòu tiếp nhận|接纳 jiēnà thu nhận|拒绝 jùjué từ chối
+允许 yǔnxǔ cho phép|准许 zhǔnxǔ chuẩn cho|禁止 jìnzhǐ cấm
+表扬 biǎoyáng biểu dương|称赞 chēngzàn khen ngợi|批评 pīpíng phê bình
+尊重 zūnzhòng tôn trọng|尊敬 zūnjìng kính trọng|轻视 qīngshì coi thường
+团结 tuánjié đoàn kết|联合 liánhé liên hợp|分裂 fēnliè chia rẽ
+清楚 qīngchu rõ ràng|清晰 qīngxī rành mạch|模糊 móhu mơ hồ
+熟悉 shúxī quen thuộc|了解 liǎojiě hiểu rõ|陌生 mòshēng xa lạ
+寒冷 hánlěng lạnh giá|严寒 yánhán rét đậm|炎热 yánrè nóng bức
+迅速 xùnsù nhanh chóng|快速 kuàisù tốc độ cao|缓慢 huǎnmàn chậm chạp
+危险 wēixiǎn nguy hiểm|危急 wēijí nguy cấp|安全 ānquán an toàn
+和平 hépíng hoà bình|太平 tàipíng thái bình|战争 zhànzhēng chiến tranh
+优点 yōudiǎn ưu điểm|长处 chángchu sở trường|缺点 quēdiǎn khuyết điểm
+有利 yǒulì có lợi|有益 yǒuyì có ích|有害 yǒuhài có hại
+主观 zhǔguān chủ quan|片面 piànmiàn phiến diện|客观 kèguān khách quan
+具体 jùtǐ cụ thể|详细 xiángxì chi tiết|抽象 chōuxiàng trừu tượng
+充实 chōngshí đầy đủ|饱满 bǎomǎn căng tràn|空虚 kōngxū trống rỗng
+兴旺 xīngwàng thịnh vượng|兴盛 xīngshèng hưng thịnh|萧条 xiāotiáo tiêu điều
+信任 xìnrèn tín nhiệm|相信 xiāngxìn tin tưởng|怀疑 huáiyí nghi ngờ
+坚强 jiānqiáng kiên cường|顽强 wánqiáng ngoan cường|软弱 ruǎnruò yếu đuối
+自信 zìxìn tự tin|自豪 zìháo tự hào|自卑 zìbēi tự ti
+聪明 cōngming thông minh|机智 jīzhì nhanh trí|愚蠢 yúchǔn ngu ngốc
+温柔 wēnróu dịu dàng|温和 wēnhé ôn hoà|粗暴 cūbào thô bạo`;
+function triView(){const rows=TRI.split('\n').map(r=>r.split('|')).concat(words.filter(w=>w.lang==='tri').map(w=>w.cells));
+const cell=c=>{const[h,p,...m]=c.split(/\s+/);return el('td',{},el('b',{textContent:h}),el('small',{textContent:p||''}),el('small',{textContent:m.join(' ')}))};
+const t=el('textarea',{rows:3,ariaLabel:'Bộ 3 từ mới',placeholder:'高 gāo cao | 高大 gāodà cao lớn | 低 dī thấp'}),msg=el('p');
+V.append(el('p',{textContent:'Nạp thêm, mỗi dòng: từ | đồng nghĩa | trái nghĩa'}),t,el('div',{className:'row'},btn('Lưu vào bảng',()=>{let n=0;const bad=[];for(const line of t.value.split('\n').filter(x=>x.trim())){const c=line.split(/[|｜\t]/).map(x=>x.trim()).filter(Boolean);if(c.length!==3){bad.push(line);continue}save({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lang:'tri',cells:c});n++}if(n&&!bad.length)return render();t.value=bad.join('\n');msg.textContent=`Đã thêm ${n} bộ. Mỗi dòng cần đủ 3 ô.`},'main')),msg,
+el('table',{},el('tr',{},...['Từ','Đồng nghĩa','Trái nghĩa'].map(x=>el('th',{textContent:x}))),...rows.map(r=>el('tr',{},...r.map(cell)))))}
+function chrome(){stats();const L=$('#langs'),T=$('#tabs');L.replaceChildren();T.replaceChildren();
+if(lang==='zh'){const S=el('select',{ariaLabel:'Chọn bài HSK6',onchange:()=>{bai=+S.value;q=null;render()}},el('option',{value:0,textContent:'Tất cả từ tiếng Trung'}),...[1,2,3,4,5].map(n=>el('option',{value:n,textContent:'Bài '+n+' (25 từ HSK6)'})));S.value=bai;T.append(S)}
+for(const[k,n]of[['zh','Tiếng Trung'],['en','Tiếng Anh'],['syn','Gần nghĩa'],['pair','Đồng/Trái nghĩa']]){const b=btn(n+' ('+deck(k).length+')',()=>{lang=k;q=null;draft='';if(lang==='pair'&&tab==='type')tab='quiz';render()});b.ariaPressed=lang===k;L.append(b)}
+for(const[k,n]of[['tri','Bảng đồng – trái nghĩa'],['add','Thêm từ'],['card','Flashcard'],['match','Nối từ'],['type',lang==='zh'?'Viết chữ Hán':'Viết từ'],['quiz','Trắc nghiệm'],['redo','Làm lại câu sai']]){if(lang==='pair'&&k==='type')continue;const b=btn(n,()=>{tab=k;q=null;render()});b.ariaPressed=tab===k;T.append(b)}}
+function render(){chrome();V.replaceChildren();if(!ready)return;
+if(tab==='tri')return triView();
+if(tab==='add')return addView();
+const need={card:1,type:1,match:2,quiz:4,redo:4}[tab];
+if(list().length<need)return V.append(el('p',{textContent:`Cần ít nhất ${need} từ để luyện phần này. Hãy vào “Thêm từ”.`}));
+({card,match,type,quiz,redo:quiz})[tab]()}
+function addView(){const t=el('textarea',{rows:5,value:draft,ariaLabel:'Danh sách từ mới',placeholder:lang==='pair'?'增加 | 减少 | trái':lang!=='en'?'维护 | wéihù | giữ gìn, bảo vệ':'preserve | bảo tồn',oninput:()=>draft=t.value}),msg=el('p',{textContent:note});note='';
+V.append(el('p',{textContent:'Mỗi dòng một mục: '+(lang==='pair'?'từ 1 | từ 2 | đồng hoặc trái':lang!=='en'?'chữ Hán | pinyin | nghĩa, hoặc dán thẳng từ bảng':'từ | nghĩa')+'.'}),t,el('div',{className:'row'},btn('Lưu từ',()=>{const r=addLines(t.value);draft=r.bad.join('\n');note=`Đã thêm ${r.n} từ.`+(r.bad.length?` Còn ${r.bad.length} dòng trong ô chưa đọc được.`:'');render()},'main'),list().length?'':btn('Thêm 6 từ mẫu',()=>{addLines(SAMPLE[lang].join('\n'));render()})),msg);
+const u=el('ul');for(const w of list().slice().sort((a,b)=>b.id.localeCompare(a.id))){let sure=false;const x=btn('Xóa',()=>{if(sure)remove(w);else{sure=true;x.textContent='Xóa thật?'}});if(w.base)x.hidden=true;u.append(el('li',{},el('span',{textContent:[w.term,w.r?REL(w):w.py,w.mean].filter(Boolean).join('  –  ')+(w.day?' ('+w.day+')':'')}),x))}V.append(u);if(list().length)V.append(btn('Sao lưu danh sách',()=>{const t=el('textarea',{rows:8,readOnly:true,ariaLabel:'Danh sách sao lưu',value:list().map(w=>(w.r?[w.term,w.mean,w.r==='t'?'trái':'đồng']:[w.term,w.py,w.mean]).filter(Boolean).join(' | ')).join('\n')});V.append(t);t.select()}))}
+function card(){if(!q||!q.deck.length)q={deck:pick(999),back:false};const w=q.deck[0];
+const face=el('button',{type:'button',className:'big',onclick:()=>{q.back=!q.back;render()}},el('b',{textContent:q.back?w.mean:w.term+(w.r?' ('+REL(w)+'?)':'')}),el('span',{textContent:q.back?w.py:'Bấm để lật'}));
+const go=ok=>{mark(w,ok);q.deck.shift();if(!ok)q.deck.push(w);q.back=false;render()};
+V.append(face,el('div',{className:'row'},btn('Chưa nhớ',()=>go(false)),btn('Đã nhớ',()=>go(true),'main')),el('div',{className:'mute',textContent:'Còn '+q.deck.length+' thẻ'}))}
+function match(){const set=pick(6);let a=null,done=0;const msg=el('p',{textContent:'Chọn một từ rồi chọn nghĩa của nó.'}),g=el('div',{className:'grid'});
+const L=set.map(w=>{const b=btn(w.term,()=>{L.forEach(x=>x.ariaPressed=false);b.ariaPressed=true;a={w,b};msg.textContent='Giờ chọn nghĩa.'});return b});
+const R=shuffle(set).map(w=>{const b=btn(w.mean,()=>{if(!a)return;const ok=a.w.id===w.id;mark(a.w,ok);a.b.ariaPressed=false;if(ok){for(const x of[a.b,b]){x.disabled=true;x.classList.add('ok')}msg.textContent='Đúng.';if(++done===set.length)msg.textContent='Nối xong cả bộ.'}else msg.textContent='Chưa đúng, thử lại.';a=null});return b});
+L.forEach((b,i)=>g.append(b,R[i]));V.append(msg,g,el('div',{className:'row'},btn('Bộ khác',render)))}
+function type(){const w=pick(1+Math.floor(Math.random()*3)).pop();const i=el('input',{ariaLabel:'Câu trả lời',placeholder:lang!=='en'?'Gõ chữ Hán':'Gõ từ tiếng Anh',autocomplete:'off'}),msg=el('p');let done=false;
+const check=()=>{if(done||!i.value.trim())return;done=true;const ok=i.value.trim().toLowerCase()===w.term.toLowerCase();mark(w,ok);msg.className=ok?'ok':'no';msg.textContent=ok?'Đúng.':'Sai. Đáp án: '+w.term+(w.py?' ('+w.py+')':'')};
+i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)done?render():check()};
+V.append(el('div',{className:'big'},el('span',{textContent:w.mean})),el('div',{className:'row'},i,btn('Kiểm tra',check,'main'),btn('Câu tiếp',render)),msg);i.focus()}
+function quiz(){const bad=list().filter(x=>x.miss>0);
+if(tab==='redo'&&!bad.length)return V.append(el('div',{className:'big'},el('span',{textContent:'🎉 Không còn câu sai nào!'})));
+const run=el('p',{textContent:`🔥 Chuỗi đúng: ${streak} · Kỷ lục: ${best}`});
+const w=tab==='redo'?shuffle(bad)[0]:pick(1+Math.floor(Math.random()*3)).pop(),rev=!w.r&&Math.random()<.5,key=rev?'term':'mean';
+const opts=shuffle([w,...shuffle(list().filter(x=>x.id!==w.id&&x[key]!==w[key])).slice(0,3)]),msg=el('p');let done=false;
+const bs=opts.map(o=>{const b=btn(o[key],()=>{if(done)return;done=true;const ok=o.id===w.id;mark(w,ok);streak=ok?streak+1:0;if(streak>best){best=streak;try{localStorage.setItem('vocab-best',best)}catch(e){}}run.textContent=`${ok?'🌟':'💜'} Chuỗi đúng: ${streak} · Kỷ lục: ${best}`;b.className=ok?'ok':'no';bs[opts.indexOf(w)].className='ok';msg.textContent=(ok?'Đúng. ':'Chưa đúng. ')+[w.term,w.py,w.mean].filter(Boolean).join(' – ')});return b});
+V.append(run,el('div',{className:'big'},el('b',{textContent:rev?w.mean:w.term}),el('span',{textContent:w.r?REL(w)+' với từ này là?':''})),el('div',{className:'row grid'},...bs),msg,btn('Câu tiếp',render,'main'))}
+function start(note){ready=true;$('#status').textContent=note;render()}
+function useLocal(){try{words=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}start('Từ được lưu trên trình duyệt của máy này.')}
+(async()=>{try{const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user');const id=user&&await user.id();if(!id)return useLocal();
+const c=db.collection('data/users/'+id);
+c.onSnapshot(s=>{words=s.docs.map(d=>({...d.data()}));col=c;if(!ready)start('Từ được lưu vào tài khoản của bạn.');else if(tab==='add'&&document.activeElement.tagName!=='TEXTAREA')render();else chrome()},()=>{$('#status').textContent='Không tải được từ đã lưu. Hãy tải lại trang.'})}catch(e){useLocal()}})();
+chrome();
+</script></body></html>
